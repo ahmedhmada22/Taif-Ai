@@ -12,13 +12,13 @@
   <div class="side-bottom"><div class="profile"><div class="avatar">ط</div><div><b>مساحة طيف</b><small>نسخة تأسيسية</small></div></div><button id="settingsBtn" class="settings">⚙ الإعدادات</button></div>
 </aside>
 <main class="main">
-<header class="topbar"><button class="menu" id="openSidebar">☰</button><div class="top-brand"><span class="online-dot"></span><b>TAIF Ai</b><small>المساعد الشخصي</small></div><div class="model-state">المحرك غير متصل</div></header>
+<header class="topbar"><button class="menu" id="openSidebar">☰</button><div class="top-brand"><span class="online-dot"></span><b>TAIF Ai</b><small>المساعد الشخصي</small></div><div class="model-state" id="modelState">المحرك غير متصل</div></header>
 <section class="conversation" id="conversation">
-  <div class="welcome" id="welcome"><div class="hero-mark"><div class="mark big"><span></span><i></i></div></div><div class="overline">مساحة شخصية جديدة</div><h1>أهلاً بيك في <em>طيف</em></h1><p>دي أول نواة فعلية لواجهة طيف. تقدر تنشئ محادثات وتحفظها على الجهاز. ربط الذكاء الاصطناعي والحساب السحابي لسه ما اتنفذش.</p><div class="suggestions"><button data-prompt="عايز أبدأ محادثة جديدة."><b>ابدأ محادثة</b><small>افتح موضوع جديد</small></button><button data-prompt="عايز أراجع مواصفات مشروع طيف."><b>مشروع طيف</b><small>راجع مواصفات المشروع</small></button><button data-prompt="عايز أجهز شخصية للعب أدوار."><b>لعب الأدوار</b><small>جهّز قصة وشخصيات</small></button></div></div>
+  <div class="welcome" id="welcome"><div class="hero-mark"><div class="mark big"><span></span><i></i></div></div><div class="overline">مساحة شخصية جديدة</div><h1>أهلاً بيك في <em>طيف</em></h1><p>ابدأ محادثتك مع طيف. المحادثات محفوظة على الجهاز، وربط الحساب السحابي هيتضاف في مرحلة لاحقة.</p><div class="suggestions"><button data-prompt="عايز أبدأ محادثة جديدة."><b>ابدأ محادثة</b><small>افتح موضوع جديد</small></button><button data-prompt="عايز أراجع مواصفات مشروع طيف."><b>مشروع طيف</b><small>راجع مواصفات المشروع</small></button><button data-prompt="عايز أجهز شخصية للعب أدوار."><b>لعب الأدوار</b><small>جهّز قصة وشخصيات</small></button></div></div>
   <div class="messages" id="messages"></div>
 </section>
-<form class="composer-wrap" id="composer"><div class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="اكتب رسالتك"></textarea><div class="composer-foot"><span>نسخة محلية تجريبية — لا يوجد موديل متصل</span><button type="submit" aria-label="إرسال">↑</button></div></div><div class="hint">Enter لسطر جديد · زر السهم للإرسال</div></form>
+<form class="composer-wrap" id="composer"><div class="composer"><textarea id="prompt" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="اكتب رسالتك"></textarea><div class="composer-foot"><span>Enter لسطر جديد · زر السهم للإرسال</span><button id="sendBtn" type="submit" aria-label="إرسال">↑</button></div></div><div class="hint">Enter لسطر جديد · زر السهم للإرسال</div></form>
 </main></div>
 <div class="toast" id="toast"></div>
-<script type="module" src="app.js"></script>
+<script src="config.js"></script><script type="module" src="app.js"></script>
 </body></html>
