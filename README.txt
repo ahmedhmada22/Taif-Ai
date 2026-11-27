@@ -1,25 +1,65 @@
-TAIF Ai - ربط محرك الذكاء الاصطناعي (Groq)
+TAIF Ai — النسخة المتكاملة v1.0 (حزمة نشر)
+============================================
+الحزمة دي مشروع مترابط: واجهة PWA + Worker للذكاء الاصطناعي + قاعدة بيانات ومخطط حماية Supabase.
+مش هتشتغل المزامنة أو الردود الحقيقية قبل إعداد الخدمات مرة واحدة. مفيش مفاتيح سرية داخل ملفات GitHub.
 
-محتويات الحزمة:
-- ملفات الواجهة المحدثة: index.html / styles.css / app.js / store.js / config.js / sw.js / manifest.webmanifest
-- worker.js: وسيط آمن بين الواجهة وGroq. مفتاح Groq لا يوضع في GitHub.
+الموجود فعليًا
+--------------
+- واجهة عربية RTL متجاوبة وPWA وثيمات متعددة.
+- محادثات متعددة محليًا: إنشاء، بحث، تثبيت/أرشفة/حذف من قائمة الضغط المطوّل/كليك يمين.
+- تعديل رسالة المستخدم وإعادة الرد، نسخ الردود.
+- إعدادات أسلوب طيف (الصراحة/التفصيل/النقد/العفوية/المبادرة/ربط السياق) ووضع لعب أدوار.
+- ذاكرة يدوية قابلة للإضافة والحذف.
+- رفع ملفات نصية/Markdown/CSV/JSON وإدخال محتواها للسياق. PDF وDOCX تُرفق أسماؤها فقط حاليًا ولا يُستخرج نصها تلقائيًا.
+- تسجيل حساب Supabase ومزامنة المحادثات والرسائل والذاكرة بعد إعداد قاعدة البيانات.
+- Cloudflare Worker يتحقق من جلسة Supabase قبل تمرير طلب AI.
+- مزود Groq أساسي وGemini احتياطي تلقائي إذا أضفت المفتاحين.
+- بحث ويب اختياري عبر Brave Search API إذا أضفت مفتاحه.
+- مفاتيح المزودين تظل Secrets داخل Cloudflare ولا تُنشر في GitHub.
 
-الجزء الذي تم تجهيزه:
-الواجهة أصبحت ترسل سجل المحادثة إلى Worker وتعرض رد الموديل وتحفظ الردود محليًا.
+الخطوات المطلوبة مرة واحدة
+--------------------------
+A) Supabase (الحساب والتخزين السحابي)
+1. أنشئ مشروعًا مجانيًا في https://supabase.com (لا تضف بطاقة أو تفعّل فوترة).
+2. افتح SQL Editor والصق محتوى schema.sql ثم Run.
+3. من Project Settings > API انسخ Project URL و anon/public key.
+4. عدّل config.js: supabaseUrl و supabaseAnonKey.
+5. من Authentication > URL Configuration أضف رابط GitHub Pages في Site URL و Redirect URLs.
+6. تأكد من إعداد تأكيد البريد حسب ما تفضله. التسجيل بالبريد وكلمة المرور متاح.
 
-الخطوات اللازمة لتشغيل الردود الحقيقية:
-1) أنشئ API key من https://console.groq.com/keys
-2) افتح Cloudflare Dashboard > Workers & Pages > Create > Worker.
-3) انشر محتوى worker.js كـ Worker.
-4) من Worker > Settings > Variables and Secrets أضف Secret باسم GROQ_API_KEY وضع المفتاح. لا تضعه في ملفات GitHub ولا ترسله في الشات.
-5) انسخ رابط Worker الذي ينتهي بـ workers.dev.
-6) افتح config.js وعدّل قيمة apiUrl وضع رابط Worker بدل النص PUT-YOUR-WORKER-URL-HERE.
-7) ارفع ملفات الواجهة كلها إلى جذر مستودع GitHub واستبدل القديمة. لا ترفع worker.js إلى GitHub Pages باعتباره ملف تشغيل؛ انشره داخل Cloudflare Worker.
+B) Cloudflare Worker (الوسيط الآمن)
+1. افتح https://dash.cloudflare.com > Workers & Pages > Create > Worker.
+2. أنشئ Worker باسم taif-ai-api، افتح Edit code، واستبدل الكود بمحتوى worker.js ثم Deploy.
+3. افتح Settings > Variables and Secrets وأضف Secrets:
+   SUPABASE_URL = نفس Project URL
+   SUPABASE_ANON_KEY = نفس anon/public key
+   GROQ_API_KEY = مفتاح من https://console.groq.com/keys
+   GEMINI_API_KEY = اختياري من Google AI Studio لتفعيل fallback
+   BRAVE_SEARCH_API_KEY = اختياري لتفعيل البحث عبر Brave
+4. يمكن إضافة متغيرات عادية:
+   GROQ_MODEL = openai/gpt-oss-20b
+   GEMINI_MODEL = gemini-2.5-flash
+5. Deploy بعد حفظ المتغيرات. اختبر رابط https://YOUR-WORKER.workers.dev/health ويجب أن يرجع JSON بحالة الخدمة.
+6. انسخ رابط Worker وضعه في config.js عند workerUrl.
 
-الموديل الافتراضي: openai/gpt-oss-20b. يمكن تغييره بإضافة متغير عادي GROQ_MODEL في إعدادات Worker.
+C) GitHub Pages
+1. ارفع محتويات المجلد الرئيسي كلها إلى جذر مستودع Taif-Ai واستبدل النسخة القديمة.
+2. لا ترفع أي API secret. config.js يحتوي فقط Supabase URL و public anon key ورابط Worker.
+3. انتظر GitHub Pages ثم افتح الموقع. أنشئ حسابًا من شاشة الدخول.
 
-تنبيه دقيق:
-- الردود الحقيقية لن تعمل قبل إنشاء Groq key ونشر Worker وإضافة رابطه في config.js.
-- هذه الحزمة لا تنشئ حسابًا سحابيًا أو مزامنة بين الأجهزة بعد.
-- حدود الخطة المجانية وسياسات مزود النموذج قد تتغير. لا توجد ضمانة استخدام غير محدود.
-- لا تشارك مفتاح Groq مع أي شخص.
+حدود وشفافية
+-------------
+- لم يتم إنشاء حسابات Supabase أو Cloudflare نيابة عنك، ولم يتم نشر Worker على حسابك؛ لا أملك صلاحية الدخول لحساباتك.
+- الخطة المجانية وحدود النماذج قابلة للتغيير، ولا يوجد ضمان استخدام غير محدود. لا تدخل بيانات دفع أو تفعّل Billing.
+- مزودو AI يستقبلون نص الرسائل والذاكرة المرسلة لهم؛ لا تضع أسرارًا أو بيانات شديدة الحساسية.
+- وضع لعب الأدوار يرسل تعليمات إدارة الشخصيات والسارد، لكنه لا يضمن تجاوز سياسات مزود النموذج.
+- وضع +18 لا يعطل سياسات مزود النموذج.
+- المرفقات: استخراج النص حاليًا للملفات النصية فقط؛ PDF وDOCX والصور تحتاج مرحلة معالجة إضافية. لا يوجد رفع ملفات إلى تخزين سحابي بعد.
+- البحث عبر الإنترنت يعمل فقط إذا أضفت BRAVE_SEARCH_API_KEY في Worker. بدون المفتاح يظل المفتاح في الواجهة شكليًا ولا يجلب نتائج.
+- الأرشيف السحابي يحفظ الرسائل والمحادثات والذاكرة؛ إعدادات الأسلوب حاليًا محلية ولم تكتمل مزامنتها في هذه النسخة.
+- النسخة الحالية ليست كل المواصفات النهائية حرفيًا؛ لكنها أول حزمة مترابطة فيها حساب + قاعدة بيانات + وسيط AI + fallback + ذاكرة ومحادثات. اختبرها قبل الاعتماد عليها.
+
+ملفات المشروع
+-------------
+index.html / styles.css / app.js / store.js / config.js / sw.js / manifest.webmanifest
+worker.js / schema.sql / README.txt
